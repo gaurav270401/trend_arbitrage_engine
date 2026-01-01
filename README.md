@@ -1,21 +1,100 @@
-🚀 Trend Arbitrage EngineA full-stack intelligence tool that identifies emerging technical trends by analyzing Velocity, Acceleration, and Cross-Source Consensus across niche developer communities.🧠 The Intelligence Core (How it works)Unlike a simple scraper, this engine uses a custom Ranking Physics algorithm to find "Arbitrage" opportunities—topics that are exploding in quality niche circles but haven't hit the mainstream yet.1. Velocity (Power-Law Decay)We use a decay formula inspired by Hacker News to prioritize "Freshness" over raw volume:$$Score = \frac{Engagement}{(Age + 0.1)^{1.2}}$$This ensures that a new post with 10 upvotes can outrank a day-old post with 500 upvotes.2. The Echo Effect (Cross-Source Validation)If a keyword appears on both Reddit and Lobste.rs, the engine applies a 1.8x multiplier. This mathematically confirms the trend is crossing over different sub-cultures.3. Acceleration (Momentum Tracking)The system tracks the rate of change between scans.Velocity: How fast is it moving?Acceleration: Is it hitting the gas pedal?Anything with acceleration > 0 is flagged with a Momentum badge in the UI.🛠️ Tech StackFrontend: React (Hooks, Service Layer Architecture)UI Framework: Bootstrap (Clean, functional design)Backend: Node.js & ExpressDatabase: MongoDB (via Mongoose)Data Sourcing: Axios & Cheerio (HTML Parsing & API Ingestion)📂 Project StructurePlaintext├── client/
+# 🚀 Trend Arbitrage Engine
+
+A sophisticated full-stack intelligence tool designed to identify emerging technical trends. By analyzing **Velocity**, **Acceleration**, and **Cross-Source Consensus**, the engine separates "mainstream noise" from "emerging signals" across developer communities.
+
+
+## 🧠 The Intelligence Core
+The project's "Brain" is a custom scoring engine that goes beyond simple upvote counts. It uses mathematical models to find arbitrage opportunities—topics exploding in niche circles before they hit the mainstream.
+
+### 1. Velocity (Power-Law Decay)
+We implement a time-decay formula inspired by the Hacker News ranking algorithm. It ensures that "freshness" is prioritized over raw popularity.
+- **Formula:** $Score = \frac{Engagement}{(Age + 0.1)^{1.2}}$
+- **Result:** A post with 10 upvotes in 1 hour outranks a post with 100 upvotes from yesterday.
+
+### 2. Cross-Source Validation (The "Echo" Effect)
+The engine rewards topics that appear across multiple independent platforms (e.g., appearing on both Reddit and Lobste.rs). 
+- **The Boost:** Validated trends receive a **1.8x multiplier**.
+
+### 3. Acceleration (Momentum Tracking)
+By comparing the current score with the previous score stored in MongoDB, the engine calculates the **rate of growth**.
+- **Visual Signal:** Trends with positive acceleration are flagged with a **"Momentum"** badge in the UI.
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend:** React.js (Service-based Architecture)
+- **UI Framework:** Bootstrap (Data-dense, clean design)
+- **Backend:** Node.js & Express
+- **Database:** MongoDB & Mongoose (Stateful trend tracking)
+- **Scraping/Ingestion:** Axios & Cheerio
+
+---
+
+## 📂 Project Structure
+```text
+├── client/
 │   ├── src/
-│   │   ├── components/      # Functional UI (TrendCard)
-│   │   ├── services/        # API Abstraction (Axios logic)
-│   │   ├── App.jsx          # Main Logic
+│   │   ├── components/      # UI Components (TrendCard)
+│   │   ├── services/        # API Abstraction Layer (Axios)
+│   │   ├── App.js           # State Management
 │   │   └── index.js         # Entry Point
 ├── server/
-│   ├── models/              # Mongoose Schemas
-│   ├── routes/              # API Endpoints
+│   ├── models/              # Mongoose Schema (Trend Model)
+│   ├── routes/              # Express API Routes
 │   ├── services/
-│   │   ├── scoring.js       # The Math Engine
-│   │   └── sources/         # Scrapers (HN, Reddit, Lobsters)
-│   └── index.js             # Server Entry
-🚀 Getting Started1. PrerequisitesMongoDB installed and running locally.Node.js (v16+)2. Backend SetupBashcd server
-npm install
-# Ensure your .env or index.js has the correct MONGO_URI
-node index.js
-3. Frontend SetupBashcd client
-npm install
-npm start
-📈 Key FeaturesLive Scanning: Real-time data fetching from Hacker News, Reddit, and Lobste.rs.Stateful Memory: Uses MongoDB upsert logic to track trend history.Quality Weighting: Niche sources like Lobste.rs are given higher "Signal Weight" than high-volume sources.Zero-Fluff UI: Focused on data density and clear trend indicators.Final "Outstand" Note for the Reviewer"The goal of this project was to demonstrate that data ingestion is only half the battle. The real value lies in the processing layer—turning raw numbers into actionable scores through time-decay and cross-platform validation."
+│   │   ├── scoring.js       # The "Brain" (Math & Logic)
+│   │   └── sources/         # Scrapers (HN, Reddit, Lobste.rs)
+│   └── index.js             # Server Entry Point
+```
+
+## 📡 Data Sources Used
+
+1. **Hacker News (/newstories):** Ingested via the official Firebase API. We target `/newstories` rather than the front page to capture technical signal at the moment of inception, before it is filtered by the mainstream ranking algorithm.
+2. **Reddit (/r/technology/rising):** Ingested via the `.json` endpoint. We specifically target the `/rising` filter to identify posts with high initial engagement-to-age ratios.
+3. **Lobste.rs (Scraping):** Extracted using **Cheerio**. Lobste.rs serves as our "Leading Indicator" source, providing high-signal technical content that often precedes mainstream tech news by several days.
+
+## ⚠️ Assumptions & Trade-offs
+
+**Pragmatic Scraping:** I used Cheerio for Lobste.rs to fulfill the "non-trivial extraction" requirement while maintaining high performance.
+
+**Refresh Strategy:** I implemented a manual "Scan" button to demonstrate the live-fetching and scoring flow end-to-end.
+
+**Clustering:** I implemented a "keyword-matching" heuristic to detect if the same topic is appearing on multiple platforms.
+
+**UI Design:** In line with requirements, I prioritized data density and functional badges over aesthetic fluff.
+
+## 🚀 Bonus Features Implemented
+- **Cross-Source Clustering:** Implemented a heuristic matching engine that detects when a trend "crosses over" between niche (Lobste.rs) and mainstream (Reddit) sources, applying a validation multiplier.
+- **Historical Momentum Tracking:** Unlike a stateless scraper, this app uses MongoDB to track the velocity of a trend over time, calculating real-time acceleration.
+
+## 🚀 Installation & Setup
+**1. Prerequisites**
+
+  MongoDB installed and running locally or use MongoDB Compass
+  
+  Node.js (v16 or higher).
+
+  Ensure your .env matches .env.example.
+
+**2. Backend Setup**
+
+    cd server
+    npm install
+    node index.js
+  The server will start on http://localhost:5000.
+
+**3. Frontend Setup**
+
+    cd client
+    npm install
+    npm start
+  The dashboard will open on http://localhost:3000.
+
+## 📈 Key Features
+  **Heuristic Ranking:** Uses physics-based decay to keep the feed fresh.
+  
+  **Source Weighting:** Niche communities (like Lobste.rs) are **weighted 2x** to prioritize high-signal expert opinions.
+  
+ **Stateful Memory:** MongoDB upsert logic prevents duplicates and enables historical comparison.
+  
+ **Zero-Fluff UI:** Clean Bootstrap implementation focused on technical data density.
